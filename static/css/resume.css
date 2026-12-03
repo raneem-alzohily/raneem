@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    font-family: 'Rubik', sans-serif;
+}
+
+:root {
+    --primary-color: #000080;
+    
+    --parg-color: #000000;
+    /*--dark-purple: #3c096c;*/
+    
+    --name-item: #1a0129;
+    
+    
+    --resume-form:#6da5c0;
+
+
+    --primary-color: #000080;
+  --secondary-color: #0080ff;
+  --text-light: #000000;
+  --light-blue: #73c2fb;
+  --white:#fff;
+  --lighttt-blue: #b3d7f1;
+}
+
+body {
+    background: var(--lighttt-blue);
+    margin-top: 180px;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px;
+}
+
+.form-section, .resume-section {
+    width: 48%;
+    background: var(--primary-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--secondary-color);
+}
+
+h2 {
+    color: var(--white);
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    color: var(--white);
+}
+
+input[type="text"],
+input[type="date"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 20px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: var(--secondary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #f25c05;
+    color: var(--primary-color);
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+.notification {
+    margin-top: 15px;
+    color: var(--secondary-color);
+}
+
+.resume-section {
+    border-left: 1px solid #ccc;
+    padding-left: 20px;
+}
+
+/* New Styles for Generated Resume */
+#resumeOutput {
+    background-color: var(--light-blue);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    color: var(  --name-item);
+    font-family: 'Rubik', sans-serif;
+}
+
+#resumeOutput h3 {
+    font-size: 24px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+#resumeOutput p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+#resumeOutput p strong {
+    color: var(--resume-form);
+}
