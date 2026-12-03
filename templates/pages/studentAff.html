@@ -1,0 +1,20 @@
+{% load static %}
+<link rel="stylesheet" href="{%static "css/studentAff.css"%}">
+{% block content%}
+<!DOCTYPE html>ؤ
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students Affairs Job Announcements</title>
+  <link rel="stylesheet" href="css/studentAff.css">
+</head>
+<body>
+  <h1>Students Affairs Job Announcements</h1>
+  <div id="announcements"></div>
+  <button onclick="window.location.href='resume.html?job=studentsAffairs'">Add Resume</button>
+
+  <script src="studentAff.js"></script>
+</body>
+</html>
+{% endblock content %}

@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumes For This Job</title>
+   <style>
+    /* إعدادات الخطوط والاتجاه */
+body {
+    font-family: 'Arial', sans-serif;
+    direction: rtl;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+.main-container {
+    width: 90%;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.heading {
+    text-align: center;
+    font-size: 28px;
+    color: #1e3c72;
+    margin-bottom: 30px;
+}
+
+.resumes ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.resume-item {
+    background-color: #fafafa;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.resume-item:hover {
+    transform: scale(1.02);
+}
+
+.resume-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 15px;
+}
+
+.resume-content {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.info {
+    font-size: 16px;
+    color: #777;
+    margin: 5px 0;
+}
+
+.no-resumes {
+    text-align: center;
+    font-size: 18px;
+    color: #ff4040;
+}
+
+   </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- العنوان -->
+        <h1 class="heading">Resumes For This Job</h1>
+
+        {% if resumes %}
+        <ul>
+        {% for resume in resumes %}
+        <h1><a href="{% url 'list_resumes' job.id %}">{{resume.first_name}}</a></h1>
+            
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No Resumes To this Job</p>
+    {% endif %}
+    </div>
+</body>
+</html>
+

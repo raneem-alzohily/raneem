@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumes for {{ job.vacancy }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            color: #1f3b6f;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 8px solid #1f3b6f;
+        }
+
+        li.high-score {
+            border-left: 8px solid #28a745; /* لون أخضر للسير الذاتية ذات التقييم الأعلى */
+            background-color: #e8f5e9;
+        }
+
+        strong {
+            font-size: 18px;
+            color: #1f3b6f;
+        }
+
+        p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        p span {
+            font-weight: normal;
+            color: #333;
+        }
+
+        .score {
+            font-size: 16px;
+            font-weight: bold;
+            color: #d9534f;
+        }
+    </style>
+</head>
+
+<body>
+<h2>Archived Resumes</h2>
+
+{% if resumes %}
+    <ul>
+    {% for resume in resumes %}
+        <li>
+            <strong>{{ resume.first_name }} {{ resume.last_name }}</strong><br>
+            <p>Email: {{ resume.email }}</p>
+            <p>Phone number: {{ resume.phone }}</p>
+            <p>Experience years: {{ resume.experience_years }} Years</p>
+            <p>Residence: {{ resume.residence }}</p>
+            <p>Sex: {{ resume.get_gender_display }}</p>
+            <p>Marital status: {{ resume.get_marital_status_display }}</p>
+            <p>Diploma: {{ resume.get_diploma_display }}</p>
+            <p>ICDL diploma: {% if resume.icdl_certificate %} Yes {% else %} No {% endif %}</p>
+            <p>Tofel diploma: {% if resume.toefl_certificate %} Yes {% else %} No {% endif %}</p>
+            <p><strong>Score: {{ resume.score }}</strong></p>  <!-- ✅ عرض التقييم -->
+            <h2 style="color: red;"><strong>(Archived)</strong></h2>
+        </li>    
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No archived resumes.</p>
+{% endif %}
+</body>
+</html>

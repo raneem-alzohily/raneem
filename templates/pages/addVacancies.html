@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Announcement</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: 'Rubik', sans-serif;
+    }
+    body {
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      width: 100%;
+      max-width: 600px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .button-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background-color: #0080ff;
+      color: #fff;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #dc6601;
+    }
+    .announcement-preview {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #73c2fb;
+      border-radius: 8px;
+      color: #000;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>Job Announcement</h2>
+
+  <form id="jobForm" method="POST" action="{% url 'add_vacancy' %}">
+    {% csrf_token %}
+
+    <label for="vacancy">Select Vacancy</label>
+    <select id="vacancy" name="vacancy" required>
+      <option value="">-- Select Vacancy --</option>
+      <option value="Human Resources">Human Resources</option>
+      <option value="Student Affairs">Student Affairs</option>
+      <option value="Secretary">Secretary</option>
+      <option value="Examinations">Examinations</option>
+      <option value="Finace">Finace</option>
+    </select>
+
+    <label for="experience">Experience (Years)</label>
+    <input type="number" id="experience" name="experience" placeholder="Enter required experience" required>
+
+    <label for="residence">Residence</label>
+<select id="residence" name="residence">
+  <option value="">-- Select City --</option>
+  <option value="Damascus">Damascus</option>
+  <option value="Aleppo">Aleppo</option>
+  <option value="Homs">Homs</option>
+  <option value="Latakia">Latakia</option>
+  <option value="Tartus">Tartus</option>
+  <option value="Deir ez-Zor">Deir ez-Zor</option>
+  <option value="Idlib">Idlib</option>
+  <option value="Raqqa">Raqqa</option>
+  <option value="Daraa">Daraa</option>
+  <option value="Hasakah">Hasakah</option>
+  <option value="Quneitra">Quneitra</option>
+  <option value="Sweida">Sweida</option>
+  <option value="Rural Damascus">Rural Damascus</option>
+</select>
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender" required>
+      <option value="">-- Select Gender --</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label for="marital_status">Marital Status</label>
+    <select id="marital_status" name="marital_status" required>
+      <option value="">-- Select Marital Status --</option>
+      <option value="Single">Single</option>
+      <option value="Married">Married</option>
+    </select>
+
+    <label for="diploma">Diploma Type</label>
+    <select id="diploma" name="diploma" onchange="showConditionalFields()">
+      <option value="">-- Select Required Diploma --</option>
+      <option value="primary">Primary School</option>
+      <option value="preparatory">Preparatory School</option>
+      <option value="high">High School</option>
+      <option value="professional">Professional</option>
+      <option value="bachelor">Bachelor's</option>
+      <option value="master">Master's</option>
+      <option value="phd">Ph.D.</option>
+    </select>
+    
+    <!-- Conditional Fields for ICDL and TOEFL/IELTS -->
+    <div class="conditional-fields" id="certificates" style="display: none;">
+      <label for="icdl">Do you have an ICDL Certificate?</label>
+      <select name="icdl_certificate" id="icdl">
+        <option value="">-- Select --</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    
+      <label for="english_certificate">Do you have a TOEFL/IELTS Certificate?</label>
+      <select id="englishCertificate" name="englishCertificate">
+        <option value="">-- Select --</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    
+    </div>
+
+    <div class="announcement-preview" id="announcementPreview"></div>
+
+    <div class="button-container">
+      <button type="submit">Submit</button>
+      <button><a href=" {%url 'admin_show'%}">Back</a></button> 
+    </div>
+  </form>
+</div>
+
+<script>
+   function showConditionalFields() {
+    const diploma = document.getElementById('diploma').value;
+    const certificates = document.getElementById('certificates');
+    
+    // Show ICDL and English certificates fields only for Bachelor's, Master's, or Ph.D.
+    if (diploma === 'bachelor' || diploma === 'master' || diploma === 'phd') {
+      certificates.style.display = 'block';
+    } else {
+      certificates.style.display = 'block';
+    }
+  }
+  function generateAnnouncement() {
+    const vacancy = document.getElementById('vacancy').value;
+    const experience = document.getElementById('experience').value;
+    const residence = document.getElementById('residence').value;
+    const gender = document.getElementById('gender').value;
+    const maritalStatus = document.getElementById('maritalStatus').value;
+    const diploma = document.getElementById('diploma').value;
+    const icdl = document.getElementById('icdl').value;
+    const englishCertificate = document.getElementById('englishCertificate').value;
+    const announcementPreview = document.getElementById('announcementPreview');
+
+    if (vacancy && experience && residence && gender && maritalStatus && diploma) {
+      announcementPreview.style.display = 'block';
+      announcementPreview.innerHTML = `<h3>Announcement</h3>
+        <p><strong>Vacancy:</strong> ${vacancy.replace(/([A-Z])/g, ' $1').trim()}</p>
+        <p><strong>Experience Required:</strong> ${experience} years</p>
+        <p><strong>Residence:</strong> ${residence}</p>
+        <p><strong>Gender:</strong> ${gender}</p>
+        <p><strong>Marital Status:</strong> ${maritalStatus}</p>
+        <p><strong>Diploma Required:</strong> ${diploma}</p>`;
+      if (diploma === 'professional' || diploma === 'bachelor' || diploma === 'master' || diploma === 'phd') {
+        announcementPreview.innerHTML += `<p><strong>ICDL Certificate:</strong> ${icdl}</p>
+        <p><strong>TOEFL/IELTS Certificate:</strong> ${englishCertificate}</p>`;
+      }
+    } else {
+      alert("Please complete all required fields.");
+    }
+  }
+
+  document.getElementById('jobForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': formData.get('csrfmiddlewaretoken'),
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: formData
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        alert("Job successfully added!");
+        window.location.reload();
+      } else {
+        alert("Error: " + JSON.stringify(data.errors));
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      alert('An error occurred. Please try again later.');
+    }
+  });
+</script>
+
+</body>
+</html>

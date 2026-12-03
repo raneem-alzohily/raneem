@@ -1,0 +1,765 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search for Job</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{% static 'css/showpage.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap');
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style: none;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        :root {
+            --main-color: #000080;
+            --parg-color: #000000;
+            --name-item: #1a0129;
+            --resume-form: #6da5c0;
+            --primary-color: #000080;
+            --dark-purple: #0080ff;
+            --text-light: #000000;
+            --border-color: #73c2fb;
+            --white: #fff;
+            --orange: #dc6601;
+        }
+
+        body {
+            background: #f5f6f9;
+            margin-top: 180px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+      
+
+        .container {
+            width: 75%;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding-top: 200px;
+        }
+
+        .button-container {
+            text-align: center;
+            width: 100%;
+        }
+
+        .button-container button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background-color: var(--main-color);
+            color: var(--border-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 200px;
+            transition: 0.3s ease;
+        }
+
+        .button-container button:hover {
+            background-color: var(--orange);
+        }
+
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .job-item {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        .job-item a {
+            color: var(--main-color);
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .job-item:hover {
+            background-color: var(--main-color);
+        }
+
+        .job-item:hover a {
+            color: var(--white);
+        }
+      header{
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    background: #fff;
+                }
+
+                header .top-nav {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px 0;
+                }
+                header .top-nav .logo img{
+                    width: 100px;
+                }
+
+                header .top-nav .search{
+                    width: 500px;
+                    border: 2px solid var(--main-color);
+                    position: relative;
+                    border-radius:5px ;
+                    overflow: hidden;
+                }
+                header .top-nav .search input{
+                    padding: 18px 175px 18px 20px;
+                    outline: none;
+                    border: none;
+                    width: 100%;
+                }
+
+                header .top-nav .search button{
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    outline: none;
+                    border: none;
+                    width: 170px;
+                    background-color: var(--main-color);
+
+                    height: 100%;
+                    font-size: 18px;
+                    color: var(--border-color);
+                    cursor: pointer;
+                }
+
+                header .top-nav .sent-cv{
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                }
+                header .top-nav .sent-cv i {
+                    color: var(--dark-color);
+                    font-size: 20px;
+                    border: 1px solid var(--border-color);
+                    width: 50px;
+                    height: 50px;
+                    text-align: center;
+                    line-height: 50px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    transition: 0.3s ease;
+
+                }
+                header .top-nav .sent-cv i:hover{
+                    background-color: var(--orange);
+                    color: #fff;
+                    
+                    
+                }
+                header .top-nav .sent-cv .icon-class{
+                    position: relative;
+                }
+                header .top-nav .sent-cv .count-cv{
+                    position: absolute;
+                    background: var(--orange);
+                    height: 20px;
+                    width: 20px;
+                    border-radius: 50%;
+                    text-align: center;
+                    line-height: 20px;
+                    font-size: 13px;
+                    top: -5px;
+                    right: 0px;
+                    color: var(--white);
+                    border: 1px solid var(--border-color);
+                }
+                header .top-nav .sent-cv .text p{
+                    margin-bottom: 8px;
+                }
+
+                header nav {
+                    border-top: 1px solid var(--border-color);
+                }
+                header .links{
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                }
+
+                header .links ul{
+                    display: flex;
+                    gap: 70px;
+                }
+                header .links ul li a{
+                    color: var(--main-color);
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-size: 15px;
+                }
+                header .links ul li{
+                    position: relative;
+                    padding: 20px 0;
+                }
+                header .links ul li::after{
+                    content:'';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 0%;
+                    height: 2px;
+                    background: var(--main-color);
+                    transition: 0.3 ease-in-out;
+                }
+                header .links ul li.active::after,
+                header .links ul li:hover::after{
+                    width: 100%;
+                    background-color: var(--orange);
+
+                }
+
+                h1,h2,h3,h4,h5,h6 {
+                    color: var(--dark-color);
+
+                }
+                p{
+                    color: var(--parg-color);
+                }
+
+                .container{
+                    width: 75%;
+                    margin: auto;
+
+                }
+                @media(max-width:1500px) {
+                    .container{
+                        width: 90%;
+                    }
+                }
+                /*header*/
+
+                header{
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    background: #fff;
+                }
+
+                header .top-nav {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 20px 0;
+                }
+                header .top-nav .logo img{
+                    width: 100px;
+                }
+
+                header .top-nav .search{
+                    width: 500px;
+                    border: 2px solid var(--main-color);
+                    position: relative;
+                    border-radius:5px ;
+                    overflow: hidden;
+                }
+                header .top-nav .search input{
+                    padding: 18px 175px 18px 20px;
+                    outline: none;
+                    border: none;
+                    width: 100%;
+                }
+
+                header .top-nav .search button{
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    outline: none;
+                    border: none;
+                    width: 170px;
+                    background-color: var(--main-color);
+
+                    height: 100%;
+                    font-size: 18px;
+                    color: var(--border-color);
+                    cursor: pointer;
+                }
+
+                header .top-nav .sent-cv{
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                }
+                header .top-nav .sent-cv i {
+                    color: var(--dark-color);
+                    font-size: 20px;
+                    border: 1px solid var(--border-color);
+                    width: 50px;
+                    height: 50px;
+                    text-align: center;
+                    line-height: 50px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    transition: 0.3s ease;
+
+                }
+                header .top-nav .sent-cv i:hover{
+                    background-color: var(--orange);
+                    color: #fff;
+                    
+                    
+                }
+                header .top-nav .sent-cv .icon-class{
+                    position: relative;
+                }
+                header .top-nav .sent-cv .count-cv{
+                    position: absolute;
+                    background: var(--orange);
+                    height: 20px;
+                    width: 20px;
+                    border-radius: 50%;
+                    text-align: center;
+                    line-height: 20px;
+                    font-size: 13px;
+                    top: -5px;
+                    right: 0px;
+                    color: var(--white);
+                    border: 1px solid var(--border-color);
+                }
+                header .top-nav .sent-cv .text p{
+                    margin-bottom: 8px;
+                }
+
+                header nav {
+                    border-top: 1px solid var(--border-color);
+                }
+                header .links{
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                }
+
+                header .links ul{
+                    display: flex;
+                    gap: 70px;
+                }
+                header .links ul li a{
+                    color: var(--main-color);
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-size: 15px;
+                }
+                header .links ul li{
+                    position: relative;
+                    padding: 20px 0;
+                }
+                header .links ul li::after{
+                    content:'';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 0%;
+                    height: 2px;
+                    background: var(--main-color);
+                    transition: 0.3 ease-in-out;
+                }
+                header .links ul li.active::after,
+                header .links ul li:hover::after{
+                    width: 100%;
+                    background-color: var(--orange);
+
+                }
+
+                /* end of header */
+
+                /* cart */
+
+                .cart{
+                    position: fixed;
+                    top: 0;
+                    bottom: 0;
+                    right: -400px;
+                    background: #fff;
+                    height: 100vh;
+                    position: fixed;
+                    padding: 30px;
+                    z-index: 1100;
+                    padding: 30px;
+                    border-left: 1px solid var(--border-color);
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    width: 400px;
+
+                    transition: 0.3s ease;
+                }
+
+                .cart.active{
+                    right: 0;
+
+                }
+
+                .cart .top_cart{
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                }
+
+
+                .cart .top_cart .close_cart i{
+                    font-size: 20px;
+                    cursor: pointer;
+                }
+                .cart .top_cart h3 {
+                    font-size: 18px;
+                    
+                }
+
+                .cart .top_cart h3 span {
+                    font-size: 13px;
+                    color: var(--parg-color);
+                    font-weight: normal;
+                }
+
+                .cart .resumes_in_cart{
+                    padding: 20px 0;
+                    border-block: 1px solid var(--border-color);
+                    margin-block: 20px;
+                    /*height: 100%;*/
+                    flex-grow: 1; /* Allow resumes section to grow and take up available space */
+                    overflow-y: auto;  /* Enable scrolling if content overflows */
+                }
+
+                .cart .resume_cart{
+                    display: flex;
+                    gap: 20px;
+                    align-items: center;
+                    justify-content: center;
+                    margin-bottom: 25px;
+                }
+                .cart .resume_cart:last-child{
+                    margin-bottom: 0;
+                }
+
+                .cart .resume_cart img{
+                    width: 100px;
+
+                }
+
+                .cart .resume_cart h4{
+                    margin-bottom: 10px;
+                    font-weight: 500;
+                }
+
+                .cart .resume_cart .content {
+                    flex: 1;
+                }
+
+
+                .cart .resume_cart .delete_item{
+                    outline: none;
+                    border: none;
+                    margin-left: auto; /* Moves the delete button to the far right */
+                    border: none;
+                    background: none;
+                    cursor: pointer;
+                }
+
+                .cart .resume_cart .delete_item i{
+                    font-size: 18px;
+                    cursor: pointer;
+                    transition: 0.3s ease;
+                }
+                .cart .resume_cart .delete_item i:hover{
+                    color: rgb(97, 4, 4);
+                    transform: scale(1.1);
+                }
+
+                .cart .bottom_cart .total{
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 30px;
+                    width: 100%;
+                }
+
+                .cart .bottom_cart .total .count_resumes{
+                    color: var(--main-color);
+                }
+                .cart .bottom_cart {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 15px 0;
+                    margin-top: auto;  /* This pushes the bottom_cart to the bottom */
+                }
+
+
+                .bottom_cart {
+                    display: flex;
+                    justify-content: space-between; /* Aligns children to left and right */
+                    padding: 15px 0;
+                    
+                    margin-top: auto; /* Keeps it at the bottom */
+                    background-color: #f9f9f9; /* Optional background color */
+                }
+
+
+
+                .bottom_cart .total p {
+                    margin: 0; /* Remove default margins */
+                }
+
+                .bottom_cart .total .count_resumes {
+                    margin-left: auto; /* Pushes this paragraph to the right */
+                }
+
+
+                /*buttons style*/
+
+
+                .button-container {
+                            text-align: center;
+                        }
+
+                .button-container button {
+                            padding: 15px 30px;
+                            margin: 160px auto;
+                            font-size: 16px;
+                            background-color: var(--main-color);
+                            color: var(--border-color);
+                            border: none;
+                            border-radius: 5px;
+                            cursor: pointer;
+                            display: block;
+                            width: 200px;
+                            transition: 0.3s ease;
+
+                        }
+
+                .button-container button:hover {
+                            background-color: var(--orange);
+                        }
+
+                        .job-list {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .job-item {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            text-align: center;
+        }
+
+        .job-item a {
+            color: var(--main-color);
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .job-item:hover {
+            background-color: var(--main-color);
+        }
+
+        .job-item:hover a {
+            color: var(--white);
+        }
+        .links {
+            display: flex;
+            justify-content: center;
+            background: var(--white);
+            padding: 10px 0;
+        }
+
+        .links ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .links ul li {
+            position: relative;
+            padding: 10px 0;
+            cursor: pointer;
+        }
+
+        .links ul li a {
+            color: var(--main-color);
+            text-transform: uppercase;
+            font-weight: 500;
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .links ul li::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--main-color);
+            transition: 0.3s ease-in-out;
+        }
+
+        .links ul li.active::after,
+        .links ul li:hover::after {
+            width: 100%;
+            background-color: var(--button-hover);
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            background: var(--white);
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            min-width: 150px;
+            top: 100%;
+            left: 0;
+        }
+
+        .links ul li:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 10px;
+            color: var(--main-color);
+            text-decoration: none;
+        }
+
+        .dropdown a:hover {
+            background: var(--border-color);
+        }
+
+        .button-container {
+            text-align: center;
+        }
+
+        .button-container button {
+                    padding: 15px 30px;
+                    margin: 160px auto;
+                    font-size: 16px;
+                    background-color: var(--main-color);
+                    color: var(--border-color);
+                    border: none;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    display: block;
+                    width: 200px;
+                    transition: 0.3s ease;
+
+                }
+
+        .button-container button:hover {
+                    background-color: var(--orange);
+                }
+                .btn-link {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .btn-link:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    
+    <!-- JavaScript Files -->
+    <script defer src="{% static 'js/showpage.js' %}"></script>
+</head>
+<body>
+    <header>
+        <div class="container top-nav">
+            <a href="#" class="logo"><img src="{% static 'images/download.png' %}" alt="Logo"></a>
+            <form action="" class="search">
+                <input type="search" name="q" placeholder="Search for a job">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <nav>
+            <div class="links container">
+                <ul>
+                    <li class="active"><a href="">Home</a></li>
+                    <li>
+                        <a href="#">All vacancies</a>
+                        <div class="dropdown">
+                            <a href="#">Human Resources</a>
+                            <a href="#">Secretary</a>
+                            <a href="#">Students Affairs</a>
+                            <a href="#">Examinations</a>
+                            <a href="#">Finance</a>
+                        </div>
+                    </li>
+                    <li><a href="aboutUs.html">about us</a></li>
+                    <li><a href="">contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Admin Main Page</h1>
+        <div class="button-container">
+            <button class="btn-main" id="btn-add-vacancy"> <a href="{% url 'addVacancies'%}">Add Vacancy</a></button>
+        </div>
+        <h2>Jobs List</h2>
+        <div class="job-list">
+            {% for job in jobs %}
+                <div class="job-item">
+                    <a href="{% url 'job_resumes' job.id %}">{{ job.vacancy }}</a>
+                </div>
+            {% endfor %}
+            
+        </div>
+         <button><a href="{% url 'archived_resumes' %}" 
+                style= background-color:firebrick>Resume that Archived</a></button>
+    </div>
+   
+         
+    
+
+
+    <script>
+        function redirectToAddVacancy() {
+            window.location.href = "addVacancies.html";
+        }
+        </script>
+</body>
+</html>

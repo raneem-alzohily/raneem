@@ -1,0 +1,23 @@
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secretary Job Announcements</title>
+  <link rel="stylesheet" href="{% static 'css/secratary.css' %}">
+</head>
+<body>
+  <h1>Secretary Job Announcements</h1>
+  <div id="announcements"></div>
+  <button onclick="window.location.href='{% url 'resume' %}?job=secretary'">Add Resume</button>
+
+  <script>
+    // Load announcements for Secretary from localStorage
+    document.getElementById('announcements').innerHTML = localStorage.getItem("secretaryPage") || "No announcements available.";
+  </script>
+</body>
+</html>
+{% endblock content %}

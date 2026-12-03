@@ -1,0 +1,80 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find your job</title>
+  </head>
+  <script defer src="{% static 'js/script.js' %}"></script>
+  <script src="{% static 'https://unpkg.com/scrollreveal' %}"></script>
+    <script src="{% static 'script.js' %}"></script>
+  <body>
+    <nav>
+      <div class="nav__header">
+        <div class="nav__logo">
+          <a href="#">
+            <img src="{% static 'images/download.png' %}" alt="logo" />
+            <span>Digital</span>
+          </a>
+        </div>
+        <!--edit menu button-->
+        <div class="nav__menu__btn" id="menu-btn">
+          <a href="#"> <i class="ri-menu-line"></i> </a>
+        </div>
+      </div>
+      <!--the up bar-->
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Human resources</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="aboutUs.html">About us</a></li>
+      </ul>
+    </nav>
+    <header class="header__container">
+      <div class="header__image">
+        <img src="{% static 'images/Vacancy search templates for recruiter.jpg' %}" alt="header" />
+      </div>
+      <div class="header__content">
+        <h2>Find your job</h2>
+        <h1>
+          Make Digital<br /><span class="h1__span-1">Resume</span>
+          <span class="h1__span-2">with our Platform</span>
+        </h1>
+        <p>
+          Welcome to our platform . This website helps you to search for job at University of Kalamoon and add your resume ,then our HR will read your CV .
+          Be patient and wait to the HR call you for the interview .
+        </p>
+        <div class="button-container">
+            <a href=" {% url 'login' %}"class="btn">Searching for job?</a>
+            <br>
+            <a href="{% url 'employeeLogin' %}" class="btn">Are you HR?</a>
+        </div>
+       <!--<div class="header__btn">
+          <button class="btn">Searching for job ?</button>
+        </div>
+        <div class="header__btn">
+            <button class="btn">Are you HR ?</button>
+          </div>--> 
+        <ul class="socials">
+          <li>
+            <a href="https://www.facebook.com/kalamoonofficial?mibextid=ZbWKwL" target="_blank"><i class="ri-facebook-circle-fill"></i></a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/university.of.kalamoon?igsh=aGludHI5YXdiNWFu" target="_blank"><i class="ri-instagram-fill"></i></a>
+          </li>
+          <li>
+            <a href="http://www.uok.edu.sy/?lang=en" target="_blank"><i class="ri-google-fill"></i></a>
+          </li>
+        </ul>
+        <div class="header__bar">
+          Copyright © 2024 Web Design Mastery. All rights reserved.
+        </div>
+      </div>
+    </header>
+  </body>
+</html>
+{% endblock content %}
